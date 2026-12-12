@@ -341,3 +341,14 @@ aside{position:sticky;top:100px;display:grid;gap:20px}
   .cta-band{padding:30px 22px}
   .vm-card{padding:26px}
 }
+
+/* Logos clients : monochromes au repos, en couleur au survol */
+.logos .lg{display:flex;align-items:center;justify-content:center;height:46px;flex:none}
+.logos .lg img{height:34px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1) opacity(.6);transition:filter .3s,transform .3s}
+.logos .lg:hover img{filter:none;transform:scale(1.06)}
+.logos .lg.wm{font-size:22px}
+.logos .lg{height:56px}
+.logos .lg img[alt="Mota-Engil"]{height:54px}
+.logos .lg img[alt="AGROCI"]{height:46px}
+.logos .lg img[alt="Oryx Gaz"]{height:38px}
+.logos .lg.wm{font-size:19px;letter-spacing:.06em}

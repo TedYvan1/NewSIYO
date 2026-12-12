@@ -110,3 +110,8 @@ footer .flogo img{filter:brightness(0) invert(1);height:34px}
   .hero-inner{min-height:auto}
   .page-hero .inner{min-height:auto}
 }
+
+/* Logos clients en blanc sur le fond sombre */
+.logos .lg img{filter:brightness(0) invert(1) opacity(.55)}
+.logos .lg:hover img{filter:brightness(0) invert(1) opacity(1)}
+.logos .lg.wm{color:rgba(255,255,255,.55)}
