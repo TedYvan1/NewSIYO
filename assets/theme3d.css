@@ -1,0 +1,112 @@
+/* ============ SIYO — Thème 3D : interface sombre en verre au-dessus du monde WebGL ============ */
+:root{
+  --ink:#E7EEF7; --muted:#A3B5CA; --line:rgba(255,255,255,.12);
+  --paper:rgba(255,255,255,.045); --white:transparent; --water-soft:rgba(100,167,222,.16);
+  --glass:linear-gradient(160deg,rgba(14,36,70,.86),rgba(7,21,44,.8)); --glass-strong:rgba(7,20,42,.82); --glass-line:rgba(160,200,240,.16);
+  --head:#fff;
+}
+html{background:#061329;color-scheme:dark}
+body{background:transparent;color:var(--ink)}
+
+/* ---------- Monde 3D ---------- */
+.world3d{position:fixed;inset:0;width:100vw!important;height:100vh!important;z-index:-2;display:block}
+.world-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(5,14,32,.78) 0%,rgba(5,14,32,.45) 42%,rgba(5,14,32,.08) 72%,rgba(5,14,32,.2) 100%),
+    linear-gradient(180deg,rgba(5,14,32,.25),transparent 30%,transparent 70%,rgba(5,14,32,.45))}
+html.no-webgl body{background:radial-gradient(ellipse at 75% 20%,#16407a 0%,#0a2448 40%,#061329 80%) fixed}
+
+/* ---------- Verre : surfaces communes ---------- */
+/* Le flou d'arrière-plan est réservé à l'en-tête : sur des dizaines de cartes au-dessus d'un décor
+   animé, il ferait chuter la fluidité sur les ordinateurs modestes. Les cartes sont donc plus opaques. */
+header,.stats-card,.pole,.proj,form,.vm-card,.commit>div,.member,.ccard,.side,.dg-card,.deliver li,.empty-ref,.map,.hs-end{
+  background:var(--glass);border:1px solid var(--glass-line);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
+header{background:rgba(6,19,41,.6);border-width:0 0 1px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+header.scrolled{background:rgba(6,19,41,.82)}
+.vm-card.dark{background:linear-gradient(150deg,rgba(25,64,115,.75),rgba(9,26,52,.7));border-color:rgba(246,174,45,.35)}
+
+/* ---------- Titres et textes ---------- */
+.sec-head h2,.about h2,.pole-head h3,.proj h3,.contact h2,form h3,.vm-card h3,.dg-card .who b,blockquote,
+.commit h3,.tl-item h3,.member b,.deliver li b,.mini-steps b,.prose h2,.prose h3,.svc h4,.stat .n,
+.ccard a,.ccard b,.hs-meter,.cta-band h2{color:var(--head)}
+.sec-head h2,.about h2,.contact h2,.prose h2,.hero h1,.page-hero h1{text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.cta-band h2{color:var(--navy)}
+.stat .n{text-shadow:0 0 24px rgba(100,167,222,.45)}
+.logo span{color:#C5D3E3;border-color:var(--line)}
+.logo img{filter:brightness(0) invert(1)}
+.menu a{color:#DCE6F2}
+.menu a:hover{color:#fff}
+.menu a.active{color:var(--sun)}
+.tel{color:var(--sun)}
+.burger span{background:#fff}
+.link{color:#fff}
+.ci .ic,.commit .ico,.ccard .ic,.svc .arr{color:var(--water)}
+.ci b{color:var(--ink)}
+.tl-item .y{color:var(--water)}
+.tl-item::after{background:#061329}
+
+/* ---------- Héros : le monde 3D remplace les photos ---------- */
+.hero,.page-hero{background:transparent}
+.hero-bg,.waves,.globe-wrap,.drops{display:none!important}
+.hero-inner,.page-hero .inner{min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center}
+.page-hero .inner{min-height:72vh}
+
+/* ---------- Sections transparentes ---------- */
+.exp,.method,.clients,.ticker,.ticker.dark{background:transparent}
+.method{border-block:1px solid var(--line)}
+.ticker{border-color:var(--line)}
+.tk-row{color:rgba(255,255,255,.92)}
+.tk-row.o{-webkit-text-stroke-color:rgba(100,167,222,.85)}
+.ticker.dark .tk-row.o{-webkit-text-stroke-color:rgba(246,174,45,.8)}
+.logos span{color:rgba(255,255,255,.38)}
+.logos span:hover{color:#fff}
+.stats{margin-top:-40px}
+.stat{border-color:var(--line)}
+
+/* ---------- Expertises ---------- */
+.pole.h2o .tag{background:rgba(100,167,222,.16);color:#BFE0FA}
+.pole.btp .tag{background:rgba(246,174,45,.16);color:#FFD592}
+.svc{border-color:var(--line)}
+.svc:hover{background:rgba(255,255,255,.05)}
+.svc img{box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+
+/* ---------- Réalisations ---------- */
+.proj .cat{color:#9DD0F7}
+.proj[data-cat="btp"] .cat{color:var(--sun)}
+.proj .loc{color:#DCE6F2}
+.hs .proj .num{-webkit-text-stroke-color:rgba(255,255,255,.09)}
+.hs-end{background:linear-gradient(150deg,rgba(25,64,115,.8),rgba(9,26,52,.75))}
+.filters button{background:rgba(14,36,70,.85);color:#DCE6F2;border-color:var(--glass-line)}
+.filters button.on{background:var(--sun);color:var(--navy);border-color:var(--sun);box-shadow:0 4px 0 #C9831A}
+
+/* ---------- Formulaires ---------- */
+label{color:#DCE6F2}
+input,select,textarea{background:rgba(255,255,255,.06);color:#fff;border-color:var(--glass-line)}
+input::placeholder,textarea::placeholder{color:rgba(220,230,242,.45)}
+select option{background:#0b2246;color:#fff}
+.chips label{background:rgba(255,255,255,.06);color:#DCE6F2;border-color:var(--glass-line)}
+.chips input:checked+label{background:var(--sun);color:var(--navy);border-color:var(--sun)}
+.ok{background:rgba(34,197,94,.15);color:#BBF7D0}
+
+/* ---------- Pages intérieures ---------- */
+.side a{border-color:var(--line)}
+.side a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.side a.cur{background:var(--sun);color:var(--navy)}
+.side h4{color:var(--muted)}
+.dg-photo{background:linear-gradient(160deg,rgba(25,64,115,.9),rgba(6,19,41,.9))}
+.empty-ref .link{color:var(--sun)}
+.pill{background:rgba(246,174,45,.16);color:#FFD592}
+.map iframe{filter:invert(.92) hue-rotate(180deg) saturate(.7) brightness(.95)}
+
+/* ---------- Pied de page ---------- */
+footer{background:rgba(4,12,28,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+footer .flogo{background:transparent;padding:0}
+footer .flogo img{filter:brightness(0) invert(1);height:34px}
+
+/* ---------- Mobile : moins de flou, plus de lisibilité ---------- */
+@media (max-width:760px){
+  .world-veil{background:linear-gradient(180deg,rgba(5,14,32,.55),rgba(5,14,32,.7))}
+  .hero-inner{min-height:auto}
+  .page-hero .inner{min-height:auto}
+}

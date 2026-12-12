@@ -1,0 +1,15 @@
+{
+  "name": "siyo-site",
+  "version": "1.0.0",
+  "description": "Site vitrine SIYO — Hydraulique & BTP (Côte d'Ivoire). Site statique HTML/CSS/JS sans dépendance.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node scripts/serve.mjs . 5178",
+    "dev": "node build.mjs && node scripts/serve.mjs . 5178"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

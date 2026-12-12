@@ -1,0 +1,151 @@
+/* ============ SIYO — Motion design ============ */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.7,0,.2,1)}
+html,body{overflow-x:clip} /* les entrées latérales ne créent pas de défilement horizontal */
+
+/* --- Rideau de transition entre pages --- */
+.curtain{position:fixed;inset:0;z-index:999;background:var(--navy);display:grid;place-items:center;transform:translateY(0);transition:transform .65s var(--ease-io);pointer-events:none}
+.curtain img{height:46px;filter:brightness(0) invert(1);opacity:.9;transition:opacity .3s,transform .6s var(--ease)}
+.curtain .drop{position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--water),var(--sun))}
+.curtain.up{transform:translateY(-100%)}
+.curtain.up img{opacity:0;transform:translateY(-30px)}
+.curtain.below{transition:none;transform:translateY(100%)}
+
+/* --- Barre de progression de lecture --- */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:linear-gradient(90deg,var(--water),var(--sun));transform-origin:left;transform:scaleX(0)}
+
+/* --- En-tête qui se rétracte --- */
+header{transition:transform .4s var(--ease),box-shadow .3s,background .3s}
+header.scrolled{box-shadow:0 10px 30px -18px rgba(15,42,77,.45)}
+header.hide{transform:translateY(-100%)}
+.logo img{transition:transform .5s var(--ease)}
+.logo:hover img{transform:rotate(-6deg) scale(1.06)}
+
+/* --- Hero : intro séquencée --- */
+.hero-bg{scale:1.18;transition:scale 2.8s var(--ease);will-change:translate,scale}
+.loaded .hero-bg{scale:1.04}
+.hero .eyebrow,.hero .lead,.hero .actions,.page-hero .eyebrow,.page-hero p,.crumbs{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.loaded .hero .eyebrow,.loaded .page-hero .eyebrow,.loaded .crumbs{opacity:1;transform:none;transition-delay:.15s}
+.loaded .hero .lead,.loaded .page-hero p{opacity:1;transform:none;transition-delay:.75s}
+.loaded .hero .actions{opacity:1;transform:none;transition-delay:.95s}
+
+/* trait des surtitres qui se dessine */
+.eyebrow::before{transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) .2s}
+.rv.in .eyebrow::before,.loaded .hero .eyebrow::before,.loaded .page-hero .eyebrow::before{transform:scaleX(1)}
+
+/* --- Titres découpés mot à mot --- */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split .w>span{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:left bottom;transition:transform 1s var(--ease) calc(var(--i)*55ms + var(--base,0ms))}
+.split.in .w>span{transform:none}
+.hero h1.split,.page-hero h1.split{--base:250ms}
+.hero-inner,.page-hero .inner{z-index:3}
+.hero h1 em .w>span{background:linear-gradient(90deg,var(--sun),#FFD27A,var(--sun));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* --- Vagues animées en bas des héros --- */
+.wave{display:none}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:70px;overflow:hidden;pointer-events:none;z-index:2}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.waves .w1{opacity:.25;animation:waveX 16s linear infinite}
+.waves .w2{opacity:.45;animation:waveX 11s linear infinite reverse;bottom:-6px}
+.waves .w3{animation:waveX 8s linear infinite}
+@keyframes waveX{to{transform:translateX(-50%)}}
+
+/* --- Bulles d'eau qui remontent --- */
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.bubbles i{position:absolute;bottom:-30px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(100,167,222,.25) 60%,transparent 70%);border:1px solid rgba(255,255,255,.25);animation:rise var(--t) linear var(--dl) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(18px,-55vh)}90%{opacity:.8}100%{transform:translate(-12px,-110vh);opacity:0}}
+
+/* --- Révélations au défilement --- */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease),clip-path 1.2s var(--ease)}
+.rv.from-left{transform:translateX(-40px)}
+.rv.from-right{transform:translateX(40px)}
+.rv.zoom{transform:scale(.94)}
+.rv.in{transform:none}
+/* images : volet qui s'ouvre */
+.about-img.rv img,img.svc-img.rv{clip-path:inset(0 0 100% 0 round 14px);scale:1.15;transition:clip-path 1.3s var(--ease),scale 1.6s var(--ease)}
+.about-img.rv.in img,img.svc-img.rv.in{clip-path:inset(0 0 0 0 round 14px);scale:1}
+.about-badge{transform:translateY(30px) rotate(-6deg);opacity:0;transition:all .9s var(--ease) .6s}
+.about-img.in .about-badge{transform:none;opacity:1;animation:floaty 5s ease-in-out 1.6s infinite}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+
+/* --- Bandeau clients en défilement continu --- */
+.logos.marquee{flex-wrap:nowrap;justify-content:flex-start;overflow:hidden;gap:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.logos .track{display:flex;gap:64px;padding-right:64px;flex:none;animation:marq 26s linear infinite}
+.logos.marquee:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-100%)}}
+
+/* --- Cartes : inclinaison 3D + reflet --- */
+.tilt{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
+.tilt:hover::after{opacity:1}
+.proj.tilt::after,.pole.tilt::after,.member.tilt::after,.commit .tilt::after,.ccard.tilt::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(100,167,222,.16),transparent 50%);mix-blend-mode:normal}
+
+/* --- Lignes de services --- */
+.svc{position:relative}
+.svc img{transition:transform .6s var(--ease),filter .4s}
+.svc:hover img{transform:scale(1.07) rotate(-1.5deg)}
+.svc h4{transition:color .3s,transform .4s var(--ease)}
+.svc:hover h4{color:var(--navy-2);transform:translateX(6px)}
+.svc .arr{transition:all .35s var(--ease)}
+.svc:hover .arr{transform:rotate(-45deg)}
+.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sun);transform:scaleY(0);transition:transform .4s var(--ease)}
+.svc:hover::before{transform:scaleY(1)}
+
+/* --- Boutons : magnétiques + onde au clic --- */
+.btn{position:relative;overflow:hidden;transition:background .25s,border-color .25s,transform .25s,translate .35s var(--ease)}
+.btn svg{transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.btn-sun::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:gleam 4.5s ease-in-out 2s infinite}
+@keyframes gleam{0%,70%{left:-60%}100%{left:130%}}
+
+/* --- Liens soulignés --- */
+.link{background:linear-gradient(var(--sun),var(--sun)) left bottom/0 2px no-repeat;border-bottom-color:rgba(246,174,45,.35);transition:background-size .4s var(--ease)}
+.link:hover{background-size:100% 2px}
+
+/* --- Barres de progression : méthode & frise --- */
+.steps{position:relative}
+.steps-bar{position:absolute;left:0;right:0;top:0;height:2px;background:var(--sun);transform-origin:left;transform:scaleX(var(--p,0));z-index:1}
+.step::after{display:none}
+.step h3{transition:color .4s}
+.step.lit h3{color:var(--sun)}
+.tl-fill{position:absolute;left:94px;top:6px;width:2px;background:var(--sun);height:calc((100% - 12px)*var(--p,0));z-index:0}
+.tl-item::after{z-index:1;transition:background .4s,transform .4s var(--ease)}
+.tl-item.lit::after{background:var(--sun);transform:scale(1.25)}
+
+/* --- Filtres des réalisations --- */
+.filters button{transition:all .3s var(--ease)}
+.filters button:hover{transform:translateY(-2px)}
+
+/* --- Bouton WhatsApp --- */
+.wa{animation:waIn .8s var(--ease) 1.4s backwards}
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.6s ease-out infinite}
+.wa::after{animation-delay:1.3s}
+.wa:hover{transform:scale(1.1) rotate(-8deg);transition:transform .3s var(--ease)}
+@keyframes ring{to{transform:scale(1.8);opacity:0}}
+@keyframes waIn{from{transform:scale(0) rotate(-90deg)}}
+
+/* --- Rideau des menus mobiles --- */
+@media (max-width:1020px){
+  .menu.open{animation:drop .4s var(--ease)}
+  .menu.open a{animation:fadeUp .5s var(--ease) backwards}
+  .menu.open a:nth-child(2){animation-delay:.05s}.menu.open a:nth-child(3){animation-delay:.1s}.menu.open a:nth-child(4){animation-delay:.15s}
+}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+
+@media (max-width:640px){
+  .tl-fill{left:6px}
+  .waves{height:46px}
+}
+
+/* --- Accessibilité : mouvement réduit --- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .curtain,.bubbles,.progress{display:none!important}
+  .hero-bg{scale:1}
+  .split .w>span,.hero .eyebrow,.hero .lead,.hero .actions,.page-hero .eyebrow,.page-hero p,.crumbs,.about-badge{transform:none!important;opacity:1!important}
+  .about-img.rv img,img.svc-img.rv{clip-path:none;scale:1}
+  .eyebrow::before{transform:none}
+}
